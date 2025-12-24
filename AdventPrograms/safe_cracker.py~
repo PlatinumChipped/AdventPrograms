@@ -1,0 +1,74 @@
+
+MAX = 99
+
+def rotateLeft(left, current):
+
+    while left > 0:
+        distance = current
+
+        if left > distance:
+            left = left - distance - 1
+            current = 99
+        elif left < distance:
+            current = current - left
+            left = 0
+
+    return current
+
+def rotateRight(right, current):
+
+    while right > 0:
+        #print(f"Rotation value: {right}\n")
+        #print(f"Current value: {current}\n")
+        distance = MAX - current
+        #print(f"Distance value: {distance}\n")
+
+        if right > distance:
+            #print("Inside if statement.\n")
+            right = right - distance - 1
+            current = 0
+        elif right < distance:
+            current = current + right
+            right = 0
+
+    return current
+
+def readFile():
+    with open('combinations.txt', 'r', encoding="utf-8") as file:
+        lines = [line.strip() for line in file if line.strip()]
+
+    return lines
+        
+def main():
+
+    #current = rotateRight(100, 50)
+    #print(f"{current}")
+
+    #current = rotateLeft(100, 50)
+    #print(f"{current}")
+
+    combinations = readFile()
+
+    current = 50
+
+    counter = 0
+
+    for rotation in combinations:
+
+        direction = rotation[0]
+        numTimes = int(rotation[1:])
+        
+        if direction == 'R':
+            current = rotateRight(numTimes, current)
+        elif direction == 'L':
+            current = rotateLeft(numTimes, current)
+
+        print(f"The current is: {current}.\n") 
+
+        if current == 0:
+            counter += 1
+
+    print(f"The password is: {counter}.\n") 
+
+if __name__ == "__main__":
+    main()
